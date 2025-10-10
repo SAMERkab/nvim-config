@@ -1,8 +1,6 @@
--- [[ Setting options ]] See `:h vim.o`
--- NOTE: You can change these options as you wish!
 -- For more options, you can see `:help option-list`
--- To see documentation for an option, you can use `:h 'optionname'`, for example `:h 'number'`
--- (Note the single quotes)
+
+vim.g.have_nerd_font = true
 
 -- Print the line number in front of each line
 vim.o.number = true
@@ -20,6 +18,19 @@ vim.o.relativenumber = true
 --   end,
 -- })
 --
+
+vim.o.breakindent = true
+
+vim.o.signcolumn = 'yes'
+
+-- Configure how new splits should be opened
+vim.o.splitright = true
+vim.o.splitbelow = true
+
+-- live preview of substitutions outside viewport
+vim.o.inccommand = 'split'
+
+vim.o.scrolloff = 4
 
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.o.ignorecase = true

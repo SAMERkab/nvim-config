@@ -1,7 +1,12 @@
 -- [[ Set up keymaps ]] See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
 
 vim.keymap.set('n', '<leader><CR>', '<C-]>')
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+-- Diagnostic keymaps
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+
+-- System clipboard
 vim.keymap.set({ 'n', 'x' }, '<leader>y', '"+y', { desc = 'Copy to system clipboard' })
 vim.keymap.set({ 'n', 'x' }, '<leader>Y', '"+yg_', { desc = 'Copy to system clipboard' })
 vim.keymap.set({ 'n', 'x' }, '<leader>d', '"+d', { desc = 'Cut to system clipboard' })
@@ -128,7 +133,9 @@ function unmap_insert()
   vim.keymap.set('i', '(', '(')
   vim.keymap.set('i', ')', ')')
   vim.keymap.set('i', '_', '_')
+  vim.keymap.set('i', '+', '+')
 end
+
 function map_german_insert()
   vim.keymap.set('i', 'q', 'q')
   vim.keymap.set('i', 'w', 'w')
@@ -223,17 +230,8 @@ function map_german_insert()
   vim.keymap.set('i', '(', ')')
   vim.keymap.set('i', ')', '=')
   vim.keymap.set('i', '_', '?')
+  vim.keymap.set('i', '+', '`')
 end
-
-vim.keymap.set("n", "<leader>ig", function()
-  map_german_insert()
-  vim.keymap.set('i', '<C-[>', function() 
-    unmap_insert()
-    vim.keymap.set('i', '<C-[>', '<C-[>')
-    vim.cmd.stopinsert()
-  end)
-  vim.cmd.startinsert()
-end)
 
 function map_arabic_insert()
   vim.keymap.set('i', 'q', 'ض')
@@ -332,6 +330,16 @@ function map_arabic_insert()
   vim.keymap.set('i', '+', '+')
 end
 
+vim.keymap.set("n", "<leader>ig", function()
+  map_german_insert()
+  vim.keymap.set('i', '<C-[>', function() 
+    unmap_insert()
+    vim.keymap.set('i', '<C-[>', '<C-[>')
+    vim.cmd.stopinsert()
+  end)
+  vim.cmd.startinsert()
+end)
+
 vim.keymap.set("n", "<leader>ia", function()
   map_arabic_insert()
   vim.keymap.set('i', '<C-[>', function() 
@@ -343,7 +351,7 @@ vim.keymap.set("n", "<leader>ia", function()
 end)
 
 
--- Quake terminal
+---------- Quake terminal ----------
 
 local quake_terminal_job_id = 0
 function open_quake_terminal()
@@ -352,7 +360,6 @@ function open_quake_terminal()
   vim.cmd.wincmd("K")
   vim.api.nvim_win_set_height(0, 5)
   vim.cmd.normal("i")
-
   quake_terminal_job_id = vim.bo.channel
 end
 
@@ -367,6 +374,5 @@ vim.keymap.set("n", "<leader>tr", function()
   if current_command == "" then
     current_command = vim.fn.input("Command: ")
   end
-
   vim.fn.chansend(quake_terminal_job_id, { current_command, '' })
 end)
