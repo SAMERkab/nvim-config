@@ -27,13 +27,12 @@ vim.keymap.set({ 'n' }, '<A-j>', '<C-w>j')
 vim.keymap.set({ 'n' }, '<A-k>', '<C-w>k')
 vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
 
-
 ---------- mappings for natural languages ----------
 
-vim.keymap.set("n", "<leader>ger", function()
+vim.keymap.set('n', '<leader>ger', function()
   if vim.o.langmap == '' then
-    vim.o.langmap = [[qwertzuiopü+#asdfghjklöäyxcvbnm\,.-^1234567890ß´QWERTZUIOPÜ*'ASDFGHJKLÖÄYXCVBNM\;:_°!\"§$%&/()=?`]]..
-                   [[;qwertyuiop[]\\asdfghjkl\;'zxcvbnm\,./`1234567890-=QWERTYUIOP{}\|ASDFGHJKL:\"ZXCVBNM<>?~!@#$%^&*()_+]]
+    vim.o.langmap = [[qwertzuiopü+#asdfghjklöäyxcvbnm\,.-^1234567890ß´QWERTZUIOPÜ*'ASDFGHJKLÖÄYXCVBNM\;:_°!\"§$%&/()=?`]]
+      .. [[;qwertyuiop[]\\asdfghjkl\;'zxcvbnm\,./`1234567890-=QWERTYUIOP{}\|ASDFGHJKL:\"ZXCVBNM<>?~!@#$%^&*()_+]]
   else
     vim.o.langmap = ''
   end
@@ -99,7 +98,7 @@ local function unmap_insert()
   vim.keymap.set('i', 'P', 'P')
   vim.keymap.set('i', '{', '{')
   vim.keymap.set('i', '}', '}')
-  vim.keymap.set('i', '|', "|")
+  vim.keymap.set('i', '|', '|')
   vim.keymap.set('i', 'A', 'A')
   vim.keymap.set('i', 'S', 'S')
   vim.keymap.set('i', 'D', 'D')
@@ -160,7 +159,7 @@ local function map_german_insert()
   vim.keymap.set('i', 'k', 'k')
   vim.keymap.set('i', 'l', 'l')
   vim.keymap.set('i', ';', 'ö')
-  vim.keymap.set('i', "'", "ä")
+  vim.keymap.set('i', "'", 'ä')
   vim.keymap.set('i', 'z', 'y')
   vim.keymap.set('i', 'x', 'x')
   vim.keymap.set('i', 'c', 'c')
@@ -330,26 +329,25 @@ local function map_arabic_insert()
   vim.keymap.set('i', '+', '+')
 end
 
-vim.keymap.set("n", "<leader>ig", function()
+vim.keymap.set('n', '<leader>ig', function()
   map_german_insert()
-  vim.keymap.set('i', '<C-[>', function() 
+  vim.keymap.set('i', '<C-[>', function()
     unmap_insert()
-    vim.keymap.set('i', '<C-[>', '<C-[>')
+    vim.keymap.set('i', '<C-[>', '<C-[>') -- this also sets <Esc>
     vim.cmd.stopinsert()
   end)
   vim.cmd.startinsert()
 end)
 
-vim.keymap.set("n", "<leader>ia", function()
+vim.keymap.set('n', '<leader>ia', function()
   map_arabic_insert()
-  vim.keymap.set('i', '<C-[>', function() 
+  vim.keymap.set('i', '<C-[>', function()
     unmap_insert()
     vim.keymap.set('i', '<C-[>', '<C-[>')
     vim.cmd.stopinsert()
   end)
   vim.cmd.startinsert()
 end)
-
 
 ---------- Quake terminal ----------
 
@@ -357,22 +355,22 @@ local quake_terminal_job_id = 0
 local function open_quake_terminal()
   vim.cmd.vnew()
   vim.cmd.term()
-  vim.cmd.wincmd("K")
+  vim.cmd.wincmd 'K'
   vim.api.nvim_win_set_height(0, 5)
-  vim.cmd.normal("i")
+  vim.cmd.normal 'i'
   quake_terminal_job_id = vim.bo.channel
 end
 
-vim.keymap.set("n", "<leader>to", open_quake_terminal)
+vim.keymap.set('n', '<leader>to', open_quake_terminal)
 
-local current_command = ""
-vim.keymap.set("n", "<leader>te", function()
-  current_command = vim.fn.input("Command: ", current_command)
+local current_command = ''
+vim.keymap.set('n', '<leader>te', function()
+  current_command = vim.fn.input('Command: ', current_command)
 end)
 
-vim.keymap.set("n", "<leader>tr", function()
-  if current_command == "" then
-    current_command = vim.fn.input("Command: ")
+vim.keymap.set('n', '<leader>tr', function()
+  if current_command == '' then
+    current_command = vim.fn.input 'Command: '
   end
   vim.fn.chansend(quake_terminal_job_id, { current_command, '' })
 end)

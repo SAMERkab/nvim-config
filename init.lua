@@ -4,13 +4,13 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
-require('config.options')
-require('config.keymaps')
-require('config.autocommands')
-require('config.user-commands')
-require('config.autocommands')
-require('config.lazy')
+require 'config.options'
+require 'config.keymaps'
+require 'config.autocommands'
+require 'config.user-commands'
+require 'config.packages'
+require 'config.lazy'
 
 if vim.g.neovide then
-  require('config.neovide')
+  require 'config.neovide'
 end

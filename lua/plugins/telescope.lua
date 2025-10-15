@@ -1,5 +1,6 @@
 return {
-  'nvim-telescope/telescope.nvim', tag = '0.1.8', -- or branch = '0.1.x' instead of tag
+  'nvim-telescope/telescope.nvim',
+  tag = '0.1.8', -- or branch = '0.1.x' instead of tag
   event = 'VimEnter',
   dependencies = {
     'nvim-lua/plenary.nvim',
