@@ -39,7 +39,7 @@ vim.keymap.set("n", "<leader>ger", function()
   end
 end)
 
-function unmap_insert()
+local function unmap_insert()
   vim.keymap.set('i', 'q', 'q')
   vim.keymap.set('i', 'w', 'w')
   vim.keymap.set('i', 'e', 'e')
@@ -136,7 +136,7 @@ function unmap_insert()
   vim.keymap.set('i', '+', '+')
 end
 
-function map_german_insert()
+local function map_german_insert()
   vim.keymap.set('i', 'q', 'q')
   vim.keymap.set('i', 'w', 'w')
   vim.keymap.set('i', 'e', 'e')
@@ -233,7 +233,7 @@ function map_german_insert()
   vim.keymap.set('i', '+', '`')
 end
 
-function map_arabic_insert()
+local function map_arabic_insert()
   vim.keymap.set('i', 'q', 'ض')
   vim.keymap.set('i', 'w', 'ص')
   vim.keymap.set('i', 'e', 'ث')
@@ -354,7 +354,7 @@ end)
 ---------- Quake terminal ----------
 
 local quake_terminal_job_id = 0
-function open_quake_terminal()
+local function open_quake_terminal()
   vim.cmd.vnew()
   vim.cmd.term()
   vim.cmd.wincmd("K")
