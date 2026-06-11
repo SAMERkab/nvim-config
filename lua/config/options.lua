@@ -54,6 +54,9 @@ vim.o.list = true
 -- instead raise a dialog asking if you wish to save the current file(s) See `:help 'confirm'`
 vim.o.confirm = true
 
+vim.o.foldmethod = 'indent'
+vim.o.foldlevel = 2
+
 -- Enable using pwsh as the default shell
 vim.o.shell = 'pwsh'
 vim.o.shellcmdflag =
