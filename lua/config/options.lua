@@ -2,6 +2,9 @@
 
 vim.g.have_nerd_font = true
 
+-- Use unix-style line endings when creating new buffers
+vim.o.fileformats = 'unix,dos'
+
 -- Print the line number in front of each line
 vim.o.number = true
 

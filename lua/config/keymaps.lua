@@ -3,6 +3,24 @@
 vim.keymap.set('n', '<leader><CR>', '<C-]>')
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+-- Mouse keymaps
+vim.keymap.set({ 'n', 't', 'i', 'x' }, '<X1Mouse>', '<C-O>') -- Mouse button 4
+vim.keymap.set({ 'n', 't', 'i', 'x' }, '<X2Mouse>', '<C-I>') -- Mouse button 5
+-- Hack to differentiate between clicking inside the selection and outside it:
+vim.keymap.set({ 'x' }, '<MiddleMouse>', '"+y<RightMouse><LeftMouse>"+p')
+-- vim.keymap.set({ 'n' }, '<MiddleMouse>', '"+p')
+
+-- Toggle markdown checkbox
+vim.keymap.set(
+  'n',
+  '<leader>x',
+  'mx:'
+    .. 'silent! s/\\(^\\s*. \\[\\) \\]/\\1a\\]/ | '
+    .. 'silent! s/\\(^\\s*. \\[\\)x\\]/\\1b\\]/ | '
+    .. 'silent! s/\\(^\\s*. \\[\\)a\\]/\\1x\\]/ | '
+    .. 'silent! s/\\(^\\s*. \\[\\)b\\]/\\1 \\]/<CR>`x'
+)
+
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
@@ -15,7 +33,15 @@ vim.keymap.set({ 'n', 'x' }, '<leader>p', '"+p', { desc = 'Paste from system cli
 vim.keymap.set({ 'n', 'x' }, '<leader>P', '"+P', { desc = 'Paste from system clipboard' })
 
 -- Use <Esc> to exit terminal mode
-vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
+vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>')
+
+-- Add numbered movement to jump list
+vim.keymap.set({ 'n', 'x' }, 'j', function()
+  return vim.v.count > 1 and "m'" .. vim.v.count .. 'j' or 'j'
+end, { noremap = true, expr = true })
+vim.keymap.set({ 'n', 'x' }, 'k', function()
+  return vim.v.count > 1 and "m'" .. vim.v.count .. 'k' or 'k'
+end, { noremap = true, expr = true })
 
 -- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows in any modes
 vim.keymap.set({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
