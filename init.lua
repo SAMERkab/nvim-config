@@ -13,4 +13,6 @@ require 'config.lazy'
 
 if vim.g.neovide then
   require 'config.neovide'
+elseif vim.g.vscode then
+  -- ...
 end

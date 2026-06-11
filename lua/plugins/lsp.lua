@@ -1,3 +1,6 @@
+if vim.g.vscode then
+  return {}
+end
 return {
   {
     -- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
@@ -234,4 +237,3 @@ return {
     end,
   },
 }
-
