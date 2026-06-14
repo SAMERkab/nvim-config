@@ -1,5 +1,7 @@
--- For more options, you can see `:help option-list`
+-- Enable faster startup by caching compiled Lua modules
+vim.loader.enable()
 
+-- For more options, you can see `:help option-list`
 vim.g.have_nerd_font = true
 
 -- Use unix-style line endings when creating new buffers
@@ -15,12 +17,12 @@ vim.o.relativenumber = true
 -- Sync clipboard between OS and Neovim. Schedule the setting after `UiEnter` because it can
 -- increase startup-time. Remove this option if you want your OS clipboard to remain independent.
 -- See `:help 'clipboard'`
--- vim.api.nvim_create_autocmd('UIEnter', {
---   callback = function()
---     vim.o.clipboard = 'unnamedplus'
---   end,
--- })
---
+-- vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+
+vim.o.mouse = 'a'
+
+-- Don't show the mode, since it's already in the status line
+vim.o.showmode = false
 
 vim.o.breakindent = true
 
@@ -57,14 +59,14 @@ vim.o.list = true
 -- instead raise a dialog asking if you wish to save the current file(s) See `:help 'confirm'`
 vim.o.confirm = true
 
-vim.o.foldmethod = 'indent'
-vim.o.foldlevel = 2
+-- vim.o.foldmethod = 'indent'
+-- vim.o.foldlevel = 2
 
--- Enable using pwsh as the default shell
-vim.o.shell = 'pwsh'
-vim.o.shellcmdflag =
-  [[-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command $PSStyle.OutputRendering='plaintext';Remove-Alias -Force -ErrorAction SilentlyContinue tee;]]
-vim.o.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
-vim.o.shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
-vim.o.shellquote = ''
-vim.o.shellxquote = ''
+-- Enable using pwsh as the default shell (is the default since 0.12?)
+-- vim.o.shell = 'pwsh'
+-- vim.o.shellcmdflag =
+--   [[-NoLogo -NonInteractive -ExecutionPolicy RemoteSigned -Command $PSStyle.OutputRendering='plaintext';Remove-Alias -Force -ErrorAction SilentlyContinue tee;]]
+-- vim.o.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+-- vim.o.shellpipe = '2>&1 | %%{ "$_" } | tee %s; exit $LastExitCode'
+-- vim.o.shellquote = ''
+-- vim.o.shellxquote = ''
