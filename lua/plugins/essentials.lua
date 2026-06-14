@@ -1,5 +1,7 @@
 return {
-  'NMAC427/guess-indent.nvim',
+  { 'mrjones2014/smart-splits.nvim' },
+
+  { 'NMAC427/guess-indent.nvim' },
 
   { 'numToStr/Comment.nvim', opts = {} },
 

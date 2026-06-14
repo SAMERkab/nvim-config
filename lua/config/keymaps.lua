@@ -44,14 +44,38 @@ vim.keymap.set({ 'n', 'x' }, 'k', function()
 end, { noremap = true, expr = true })
 
 -- Map <A-j>, <A-k>, <A-h>, <A-l> to navigate between windows in any modes
-vim.keymap.set({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
-vim.keymap.set({ 't', 'i' }, '<A-j>', '<C-\\><C-n><C-w>j')
-vim.keymap.set({ 't', 'i' }, '<A-k>', '<C-\\><C-n><C-w>k')
-vim.keymap.set({ 't', 'i' }, '<A-l>', '<C-\\><C-n><C-w>l')
-vim.keymap.set({ 'n' }, '<A-h>', '<C-w>h')
-vim.keymap.set({ 'n' }, '<A-j>', '<C-w>j')
-vim.keymap.set({ 'n' }, '<A-k>', '<C-w>k')
-vim.keymap.set({ 'n' }, '<A-l>', '<C-w>l')
+-- vim.keymap.set({ 'n', 't', 'i', 'x' }, '<A-h>', function()
+--   local last_win = vim.api.nvim_get_current_win()
+--   vim.cmd.wincmd 'h'
+--   local current_win = vim.api.nvim_get_current_win()
+--   if current_win == last_win then
+--     vim.cmd.tabprevious()
+--   end
+-- end)
+-- vim.keymap.set({ 'n', 't', 'i', 'x' }, '<A-j>', function()
+--   local last_win = vim.api.nvim_get_current_win()
+--   vim.cmd.wincmd 'j'
+--   local current_win = vim.api.nvim_get_current_win()
+--   if current_win == last_win then
+--     vim.cmd.bnext()
+--   end
+-- end)
+-- vim.keymap.set({ 'n', 't', 'i', 'x' }, '<A-k>', function()
+--   local last_win = vim.api.nvim_get_current_win()
+--   vim.cmd.wincmd 'k'
+--   local current_win = vim.api.nvim_get_current_win()
+--   if current_win == last_win then
+--     vim.cmd.bprevious()
+--   end
+-- end)
+-- vim.keymap.set({ 'n', 't', 'i', 'x' }, '<A-l>', function()
+--   local last_win = vim.api.nvim_get_current_win()
+--   vim.cmd.wincmd 'l'
+--   if vim.api.nvim_get_current_win() == last_win then
+--     vim.cmd.tabnext()
+--   end
+-- end)
+-- vim.keymap.set({ 't', 'i' }, '<A-h>', '<C-\\><C-n><C-w>h')
 
 ---------- mappings for natural languages ----------
 
