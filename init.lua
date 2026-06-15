@@ -4,15 +4,20 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
-require 'config.options'
-require 'config.keymaps'
-require 'config.autocommands'
-require 'config.user-commands'
-require 'config.packages'
-require 'config.lazy'
+require 'options'
+require 'keymaps'
+require 'autocommands'
+require 'user-commands'
+
+-- For example, to add the "nohlsearch" package to automatically turn off search highlighting after
+-- 'updatetime' and when going to insert mode
+vim.cmd 'packadd! nohlsearch'
 
 if vim.g.neovide then
-  require 'config.neovide'
+  require 'neovide'
 elseif vim.g.vscode then
-  -- ...
+  vim.o.showmode = false
 end
+
+require 'setup-plugin-building'
+require 'plugins'

@@ -1,4 +1,5 @@
 return {
+  'mrjones2014/smart-splits.nvim',
   'seandewar/nvimesweeper', -- https://github.com/rockerBOO/awesome-neovim?tab=readme-ov-file#game
   -- {
   --   'chomosuke/term-edit.nvim',
